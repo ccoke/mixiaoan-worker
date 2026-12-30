@@ -1,0 +1,26 @@
+services:
+  mixiaoan:
+    image: ${MIXIAOAN_IMAGE:-ccoke/mixiaoan:latest}
+    restart: unless-stopped
+    environment:
+      MIXIAOAN_TASK_ADDR: ":8080"
+      MIXIAOAN_TASK_DATA_DIR: /data
+      MIXIAOAN_TASK_DB_DSN: sqlite:/data/mixiaoan.db
+      MIXIAOAN_TASK_AUTO_MIGRATE: "true"
+      MIXIAOAN_AUTH_ENABLED: "true"
+      MIXIAOAN_SESSION_SECRET: ${MIXIAOAN_SESSION_SECRET:-}
+      MIXIAOAN_COOKIE_SECURE: ${MIXIAOAN_COOKIE_SECURE:-false}
+      MIXIAOAN_TLS_CERT_FILE: ${MIXIAOAN_TLS_CERT_FILE:-}
+      MIXIAOAN_TLS_KEY_FILE: ${MIXIAOAN_TLS_KEY_FILE:-}
+      MIXIAOAN_WORKER_INSTANCE_PROVIDER: ${MIXIAOAN_WORKER_INSTANCE_PROVIDER:-remote}
+      MIXIAOAN_WORKER_INSTALLATION_ID: ${MIXIAOAN_WORKER_INSTALLATION_ID:-}
+    ports:
+      - "${MIXIAOAN_HTTP_BIND:-127.0.0.1}:${MIXIAOAN_HTTP_PORT:-18080}:8080"
+    volumes:
+      - ${MIXIAOAN_DATA_DIR:-./data}:/data
+      - ${MIXIAOAN_TLS_DIR:-./tls}:/tls:ro
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import os,ssl,urllib.request; secure=bool(os.getenv('MIXIAOAN_TLS_CERT_FILE')); ctx=ssl._create_unverified_context() if secure else None; host,port=os.getenv('MIXIAOAN_TASK_ADDR', ':8080').rsplit(':', 1); host='127.0.0.1' if host in ('','0.0.0.0','[::]') else host; urllib.request.urlopen(('https' if secure else 'http')+'://'+host+':'+port+'/healthz', timeout=3, context=ctx)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
