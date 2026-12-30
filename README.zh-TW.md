@@ -1,12 +1,20 @@
 # 米小安 · 安卓工作站
 
-[简体中文](README.md) | [English](README.en.md) | [繁體中文](README.zh-TW.md)
+[English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md)
 
 **官網：<https://mixiaoan.itcp.site>**
 
 米小安是一款可自託管的安卓工作站：在同一個頁面管理本機或遠端的安卓實例，透過視覺化的圖像辨識 / OCR 流程編排與排程任務，把重複的手機操作自動化。
 
 工作站採用**單服務架構**：前端、後端與 OCR 全部執行在同一個程序 / 同一個容器中，資料以 SQLite 儲存在本機，不依賴 MariaDB。支援 Docker、Windows x64、macOS（Apple Silicon / Intel）、Linux（deb / rpm / tar.gz）與飛牛 fnOS（x86 / arm）。
+
+## 介面截圖
+
+| 裝置管理 | 即時畫面 |
+| :---: | :---: |
+| ![裝置管理](assets/screenshots/instances.jpg) | ![即時畫面](assets/screenshots/live-view.gif) |
+| **流程編排** | **任務佇列與紀錄** |
+| ![流程編排](assets/screenshots/workflow.jpg) | ![任務佇列與紀錄](assets/screenshots/task-queue.jpg) |
 
 ## 功能特色
 
@@ -15,6 +23,13 @@
 - **視覺化流程編排**：組合圖像辨識、OCR、條件判斷與操作步驟，建立可重複使用的自動化流程，支援匯入匯出。
 - **任務佇列與排程**：一般任務與排程任務統一排隊，隨時查看每一步執行紀錄與日誌。
 - **本機資料自託管**：SQLite、素材、流程與日誌都保存在你的裝置上；授權服務只處理安裝識別碼與授權狀態。
+
+## 開源安卓映像
+
+工作站的安卓實例執行開源的 **米小安安卓映像（MiXiaoAn Android）**，基於 Redroid Android 14 建置，內建 Houdini 與米小安桌面，採用 MIT 授權，可獨立使用，不包含工作站授權校驗。
+
+- 原始碼倉庫：<https://github.com/ccoke/mixiaoandroid>
+- Docker Hub：`ccoke/mixiaoandroid:latest`（另有 `ccoke/mixiaoandroid:14` 等標籤）
 
 ## 下載安裝
 
@@ -56,6 +71,7 @@ docker compose --env-file .env -f compose.yaml up -d
 
 - 官網：<https://mixiaoan.itcp.site>
 - 版本下載：<https://github.com/ccoke/mixiaoan-worker/releases>
+- 安卓映像原始碼：<https://github.com/ccoke/mixiaoandroid>
 - Docker 部署：[deploy/README.md](deploy/README.md)
 
 ---

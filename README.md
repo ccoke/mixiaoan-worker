@@ -1,39 +1,54 @@
-# 米小安 · 安卓工作站
+# MiXiaoAn · Android Workstation
 
-[简体中文](README.md) | [English](README.en.md) | [繁體中文](README.zh-TW.md)
+[English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md)
 
-**官网：<https://mixiaoan.itcp.site>**
+**Official website: <https://mixiaoan.itcp.site>**
 
-米小安是一款可自托管的安卓工作站：在一个页面里管理本机或远程的安卓实例，用可视化的图像识别 / OCR 流程编排和定时任务，把重复的手机操作自动化。
+MiXiaoAn is a self-hosted Android workstation. Manage local or remote Android instances from one place, then automate repetitive phone workflows with visual image recognition / OCR pipelines and scheduled jobs.
 
-工作站为**单服务架构**：前端、后端与 OCR 全部运行在一个进程 / 一个容器中，数据使用 SQLite 本地保存，不依赖 MariaDB。支持 Docker、Windows x64、macOS（Apple Silicon / Intel）、Linux（deb / rpm / tar.gz）以及飞牛 fnOS（x86 / arm）。
+It uses a **single-service architecture**: the web UI, backend, and OCR engine run in one process / one container, with local SQLite storage and no MariaDB dependency. Available for Docker, Windows x64, macOS (Apple Silicon / Intel), Linux (deb / rpm / tar.gz), and fnOS (x86 / arm).
 
-## 功能特性
+## Screenshots
 
-- **安卓实例管理**：创建、启动、停止、重启和分组管理本机 Redroid 实例，或通过 ADB 连接已有安卓设备。
-- **实时画面与控制**：桌面端和移动端浏览器均可查看实时画面并手动操作。
-- **可视化流程编排**：组合图像识别、OCR、条件判断和操作步骤，搭建可复用的自动化流程，支持导入导出。
-- **任务队列与定时调度**：普通任务与定时任务统一排队，随时查看每一步执行记录与日志。
-- **本地数据自托管**：SQLite、素材、流程和日志均保存在你的设备上；授权服务只处理安装标识与授权状态。
+| Device management | Live view |
+| :---: | :---: |
+| ![Device management](assets/screenshots/instances.jpg) | ![Live view](assets/screenshots/live-view.gif) |
+| **Workflow builder** | **Task queue and records** |
+| ![Workflow builder](assets/screenshots/workflow.jpg) | ![Task queue and records](assets/screenshots/task-queue.jpg) |
 
-## 下载安装
+## Features
 
-- **GitHub Releases**：<https://github.com/ccoke/mixiaoan-worker/releases>
-- **国内下载**：请访问官网 <https://mixiaoan.itcp.site> 的下载页面获取最新版本。
+- **Android instance management**: create, start, stop, restart, and group local Redroid instances, or connect existing Android devices over ADB.
+- **Live screen and control**: view and operate devices in real time from desktop or mobile browsers.
+- **Visual workflow builder**: combine image recognition, OCR, conditions, and actions into reusable automation flows with import/export.
+- **Task queue and scheduling**: run manual and scheduled jobs in one queue with step-by-step records and logs.
+- **Self-hosted data**: SQLite databases, assets, flows, and logs stay on your own hardware. The license service only handles installation ID and entitlement status.
 
-| 平台 | 架构 | 安装包 |
+## Open-source Android image
+
+Android instances run the open-source **MiXiaoAn Android** image, built on Redroid Android 14 with Houdini and the MiXiaoAn Launcher. The image is licensed under MIT and works standalone without workstation license checks.
+
+- Source code: <https://github.com/ccoke/mixiaoandroid>
+- Docker Hub: `ccoke/mixiaoandroid:latest` (also `ccoke/mixiaoandroid:14`)
+
+## Download
+
+- **GitHub Releases**: <https://github.com/ccoke/mixiaoan-worker/releases>
+- **Mainland China mirror**: see the download page on <https://mixiaoan.itcp.site>.
+
+| Platform | Architecture | Packages |
 | --- | --- | --- |
-| Windows | x64 | `mixiaoan-<ver>-win-x64.msi`（标准 MSI，注册系统服务）、`mixiaoan-<ver>-win-x64.zip`（便携版） |
-| macOS | Apple Silicon / Intel | `mixiaoan-<ver>-macos-arm64.dmg`、`mixiaoan-<ver>-macos-x64.dmg` |
-| Linux | x86_64 | deb、rpm、`mixiaoan-<ver>-linux-amd64.tar.gz` |
-| Linux | arm64 | deb、rpm、`mixiaoan-<ver>-linux-arm64.tar.gz` |
-| 飞牛 fnOS | x86 / arm | `mixiaoan-<ver>-x86.fpk`、`mixiaoan-<ver>-arm.fpk`（开发者签名） |
+| Windows | x64 | `mixiaoan-<ver>-win-x64.msi` (standard MSI with Windows service), `mixiaoan-<ver>-win-x64.zip` (portable) |
+| macOS | Apple Silicon / Intel | `mixiaoan-<ver>-macos-arm64.dmg`, `mixiaoan-<ver>-macos-x64.dmg` |
+| Linux | x86_64 | deb, rpm, `mixiaoan-<ver>-linux-amd64.tar.gz` |
+| Linux | arm64 | deb, rpm, `mixiaoan-<ver>-linux-arm64.tar.gz` |
+| fnOS | x86 / arm | `mixiaoan-<ver>-x86.fpk`, `mixiaoan-<ver>-arm.fpk` (developer-signed) |
 
-> Windows 与 macOS 安装包未做代码签名，首次打开时系统会提示未知开发者，请按官网安装说明放行。每个制品均附带 `.sha256` 与 `.metadata.json` 校验文件。
+> Windows and macOS packages are not code-signed, so the OS will warn about an unidentified developer on first launch; follow the installation guide on the official website. Every artifact ships with `.sha256` and `.metadata.json` verification files.
 
-## Docker 部署
+## Docker deployment
 
-公开部署文件位于 [`deploy/`](deploy/README.md)：
+Public deployment files live in [`deploy/`](deploy/README.md):
 
 ```bash
 mkdir -p mixiaoan && cd mixiaoan
@@ -43,20 +58,21 @@ cp config.example.env .env
 docker compose --env-file .env -f compose.yaml up -d
 ```
 
-默认访问 <http://127.0.0.1:18080>。镜像同时支持 `linux/amd64` 与 `linux/arm64`：
+Open <http://127.0.0.1:18080>. Multi-architecture images support `linux/amd64` and `linux/arm64`:
 
-- Docker Hub：`ccoke/mixiaoan:<version>`、`ccoke/mixiaoan:latest`
-- 腾讯云 TCR：`ccr.ccs.tencentyun.com/ccoke/mixiaoan:<version>`、`ccr.ccs.tencentyun.com/ccoke/mixiaoan:latest`
+- Docker Hub: `ccoke/mixiaoan:<version>`, `ccoke/mixiaoan:latest`
+- Tencent Cloud TCR: `ccr.ccs.tencentyun.com/ccoke/mixiaoan:<version>`, `ccr.ccs.tencentyun.com/ccoke/mixiaoan:latest`
 
-## 仓库说明
+## About this repository
 
-本仓库为公开的产品介绍与部署仓库，包含多语言 README、单服务 Docker Compose 文件和 GitHub Releases 安装包。工作站源代码与构建流程在私有仓库维护。
+This public repository contains the multilingual product README, open single-service Docker Compose files, and release downloads hosted in GitHub Releases. Workstation source code and build pipelines are maintained in a private repository.
 
-## 链接
+## Links
 
-- 官网：<https://mixiaoan.itcp.site>
-- 发布下载：<https://github.com/ccoke/mixiaoan-worker/releases>
-- Docker 部署：[deploy/README.md](deploy/README.md)
+- Official website: <https://mixiaoan.itcp.site>
+- Releases: <https://github.com/ccoke/mixiaoan-worker/releases>
+- Android image source: <https://github.com/ccoke/mixiaoandroid>
+- Docker deployment: [deploy/README.md](deploy/README.md)
 
 ---
 

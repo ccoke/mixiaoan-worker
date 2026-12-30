@@ -42,7 +42,7 @@ docker compose --env-file .env -f compose.yaml ps
 
 ## 管理本机 Redroid（可选）
 
-`compose.redroid.yaml` 是进阶部署示例，会以 host 网络运行并使用 `/var/run/docker.sock` 创建和管理特权 Redroid 容器，`docker` 组权限等价于宿主机 root，请仅在可信环境使用：
+`compose.redroid.yaml` 是进阶部署示例，会以 host 网络运行并使用 `/var/run/docker.sock` 创建和管理特权 Redroid 容器，`docker` 组权限等价于宿主机 root，请仅在可信环境使用。本机 Redroid 实例默认使用开源项目 [MiXiaoAn Android](https://github.com/ccoke/mixiaoandroid) 构建的 `ccoke/mixiaoandroid:latest` 镜像：
 
 ```bash
 export MIXIAOAN_REDROID_INSTANCE_ROOT=/srv/mixiaoan/instances
